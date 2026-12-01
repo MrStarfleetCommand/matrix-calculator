@@ -29,9 +29,19 @@
 			cols = colsInput.value;
 			matrix.style.setProperty('--matrix-cols', cols);
 		} else if (rowsInput.value < rows) {
-			// TODO
+			for (let i = 0; i < cols * (rows - rowsInput.value); i++) {
+				Array.from(matrix.children).at(-1).remove();
+			}
+			rows = rowsInput.value;
+			matrix.style.setProperty('--matrix-rows', rows);
 		} else {
-			// TODO
+			for (let n = colsInput.value; n < cols; n++) {
+				for (let m = 0; m < rows; m++) {
+					document.querySelector(`#row-${m}-col-${n}`).remove();
+				}
+			}
+			cols = colsInput.value;
+			matrix.style.setProperty('--matrix-cols', cols);
 		}
 	}
 
