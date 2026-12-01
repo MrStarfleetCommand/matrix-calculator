@@ -1,15 +1,46 @@
 (() => {
 	const rowsInput = document.querySelector('#rows');
 	const colsInput = document.querySelector('#cols');
-	const matrix = document.querySelector('#matrix');
+	const matrixBox = document.querySelector('#matrix');
 	const values = [[0, 0], [0, 0]];
 	let rows = 2;
 	let cols = 2;
 	rowsInput.addEventListener('input', resizeMatrix);
 	colsInput.addEventListener('input', resizeMatrix);
 
-	for (const cell of matrix.children) {
+	for (const cell of matrixBox.children) {
 		cell.addEventListener('input', updateStoredMatrix);
+	}
+
+	function rref(matrix) {
+		matrix.sort((a, b) => {
+			for (let n = a.length - 1; n >= 0; n--) {
+				if (a[n] && !b[n]) {
+					return 1;
+				}
+			}
+			return -1;
+		});
+
+		for (const i in matrix) {
+			if (matrix[i][i]) {
+				for (const m in matrix) {
+					if (i !== m) {
+						const factor = matrix[m][i] / matrix[i][i];
+						for (const n in matrix[m]) {
+							matrix[m][n] -= matrix[i][n] * factor;
+						}
+					}
+				}
+
+				const denominator = matrix[i][i];
+				for (const n in matrix[i]) {
+					matrix[i][n] /= denominator;
+				}
+			}
+		}
+
+		return matrix;
 	}
 
 	function updateStoredMatrix(event) {
@@ -29,11 +60,11 @@
 					values.push([]);
 				}
 				for (let n = 0; n < cols; n++) {
-					matrix.append(makeCell(m, n));
+					matrixBox.append(makeCell(m, n));
 				}
 			}
 			rows = rowsInput.value;
-			matrix.style.setProperty('--matrix-rows', rows);
+			matrixBox.style.setProperty('--matrix-rows', rows);
 		} else if (colsInput.value > cols) {
 			for (let n = cols; n < colsInput.value; n++) {
 				for (let m = 0; m < rows; m++) {
@@ -41,13 +72,13 @@
 				}
 			}
 			cols = colsInput.value;
-			matrix.style.setProperty('--matrix-cols', cols);
+			matrixBox.style.setProperty('--matrix-cols', cols);
 		} else if (rowsInput.value < rows) {
 			for (let i = 0; i < cols * (rows - rowsInput.value); i++) {
-				Array.from(matrix.children).at(-1).remove();
+				Array.from(matrixBox.children).at(-1).remove();
 			}
 			rows = rowsInput.value;
-			matrix.style.setProperty('--matrix-rows', rows);
+			matrixBox.style.setProperty('--matrix-rows', rows);
 		} else {
 			for (let n = colsInput.value; n < cols; n++) {
 				for (let m = 0; m < rows; m++) {
@@ -55,7 +86,7 @@
 				}
 			}
 			cols = colsInput.value;
-			matrix.style.setProperty('--matrix-cols', cols);
+			matrixBox.style.setProperty('--matrix-cols', cols);
 		}
 	}
 
