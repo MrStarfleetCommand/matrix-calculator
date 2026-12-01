@@ -19,6 +19,7 @@
 				}
 			}
 			rows = rowsInput.value;
+			matrix.style.setProperty('--matrix-rows', rows);
 		} else if (colsInput.value > cols) {
 			for (let n = cols; n < colsInput.value; n++) {
 				for (let m = 0; m < rows; m++) {
@@ -26,6 +27,7 @@
 				}
 			}
 			cols = colsInput.value;
+			matrix.style.setProperty('--matrix-cols', cols);
 		} else if (rowsInput.value < rows) {
 			// TODO
 		} else {
