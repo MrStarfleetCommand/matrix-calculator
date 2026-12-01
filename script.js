@@ -1,8 +1,12 @@
 (() => {
-	document.querySelector('#rows').addEventListener('input', resizeMatrix);
-	document.querySelector('#columns').addEventListener('input', resizeMatrix);
+	const rowsInput = document.querySelector('#rows');
+	const colsInput = document.querySelector('#cols');
+	rowsInput.addEventListener('input', resizeMatrix);
+	colsInput.addEventListener('input', resizeMatrix);
 
 	function resizeMatrix() {
-		// TBA
+		if (rowsInput.validity.valid && colsInput.validity.valid) {
+			// TODO
+		}
 	}
 })();
