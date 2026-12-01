@@ -2,10 +2,21 @@
 	const rowsInput = document.querySelector('#rows');
 	const colsInput = document.querySelector('#cols');
 	const matrix = document.querySelector('#matrix');
+	const values = [[0, 0], [0, 0]];
 	let rows = 2;
 	let cols = 2;
 	rowsInput.addEventListener('input', resizeMatrix);
 	colsInput.addEventListener('input', resizeMatrix);
+
+	for (const cell of matrix.children) {
+		cell.addEventListener('input', updateStoredMatrix);
+	}
+
+	function updateStoredMatrix(event) {
+		const m = event.target.id.split('-')[1];
+		const n = event.target.id.split('-')[3];
+		values[m][n] = Number(event.target.value);
+	}
 
 	function resizeMatrix() {
 		if (!rowsInput.validity.valid || !colsInput.validity.valid || (rowsInput.value == rows && colsInput.value == cols)) {
@@ -14,6 +25,9 @@
 
 		if (rowsInput.value > rows) {
 			for (let m = rows; m < rowsInput.value; m++) {
+				if (!values[m]) {
+					values.push([]);
+				}
 				for (let n = 0; n < cols; n++) {
 					matrix.append(makeCell(m, n));
 				}
@@ -51,6 +65,14 @@
 		cell.placeholder = 0;
 		cell.id = `row-${m}-col-${n}`;
 		cell.name = `row-${m}-col-${n}`;
+		cell.addEventListener('input', updateStoredMatrix);
+
+		if (values[m][n]) {
+			cell.value = values[m][n];
+		} else {
+			values[m][n] = 0;
+		}
+
 		return cell;
 	}
 })();
