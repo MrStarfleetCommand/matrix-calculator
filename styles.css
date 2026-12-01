@@ -4,7 +4,7 @@
 #matrix {
 	display: grid;
 	gap: calc(var(--cell-size) / 5);
-	grid-template-columns: repeat(var(--matrix-columns), var(--cell-size));
+	grid-template-columns: repeat(var(--matrix-cols), var(--cell-size));
 	grid-template-rows: repeat(var(--matrix-rows), var(--cell-size));
 	margin-top: calc(var(--cell-size) / 2);
 }
