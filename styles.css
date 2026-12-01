@@ -1,0 +1,13 @@
+:root {
+	--cell-size: 50px;
+}
+#matrix {
+	display: grid;
+	gap: calc(var(--cell-size) / 5);
+	grid-template-columns: repeat(var(--matrix-columns), var(--cell-size));
+	grid-template-rows: repeat(var(--matrix-rows), var(--cell-size));
+	margin-top: calc(var(--cell-size) / 2);
+}
+#matrix input {
+	font-size: calc(var(--cell-size) * 0.6);
+}
