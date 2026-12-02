@@ -12,6 +12,10 @@
 		cell.addEventListener('input', updateStoredMatrix);
 	}
 
+	function liveMatrix() {
+		return values.slice(0, rows).map(r => r.slice(0, cols));
+	}
+
 	function rref(matrix) {
 		matrix.sort((a, b) => {
 			for (let n = a.length - 1; n >= 0; n--) {
