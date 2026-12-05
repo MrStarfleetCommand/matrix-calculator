@@ -33,17 +33,18 @@ function rref(matrix) {
 	matrix = orderedMatrix;
 
 	for (const i in matrix) {
-		if (matrix[i][i]) {
+		const x = matrix[i].indexOf(matrix[i].filter(Boolean)[0]);
+		if (matrix[i][x]) {
 			for (const m in matrix) {
 				if (i !== m) {
-					const factor = matrix[m][i] / matrix[i][i];
+					const factor = matrix[m][x] / matrix[i][x];
 					for (const n in matrix[m]) {
 						matrix[m][n] -= matrix[i][n] * factor;
 					}
 				}
 			}
 
-			const denominator = matrix[i][i];
+			const denominator = matrix[i][x];
 			for (const n in matrix[i]) {
 				matrix[i][n] /= denominator;
 			}
