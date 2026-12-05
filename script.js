@@ -16,14 +16,21 @@ function liveMatrix() {
 }
 
 function rref(matrix) {
-	matrix.sort((a, b) => {
-		for (let n = a.length - 1; n >= 0; n--) {
-			if (a[n] && !b[n]) {
-				return 1;
+	const orderedMatrix = [];
+	matrix.sort((a, b) => a.filter(Boolean).length - b.filter(Boolean).length);
+
+	for (const n in matrix[0]) {
+		for (const m in matrix) {
+			if (matrix[m][n]) {
+				orderedMatrix.push(matrix[m]);
+				matrix.splice(m, 1);
+				break;
 			}
 		}
-		return -1;
-	});
+	}
+
+	orderedMatrix.push(...matrix);
+	matrix = orderedMatrix;
 
 	for (const i in matrix) {
 		if (matrix[i][i]) {
