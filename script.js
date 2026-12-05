@@ -48,9 +48,21 @@
 	}
 
 	function updateStoredMatrix(event) {
+		const rrefCells = Array.from(document.querySelectorAll('tr')).map(r => r.children);
+		const rrefMatrix = rref(liveMatrix());
 		const m = event.target.id.split('-')[1];
 		const n = event.target.id.split('-')[3];
 		values[m][n] = Number(event.target.value);
+
+		for (const cell of document.querySelectorAll('td')) {
+			cell.innerText = '';
+		}
+
+		for (const m in rrefMatrix) {
+			for (const n in rrefMatrix[m]) {
+				rrefCells[m][n].innerText = rrefMatrix[m][n];
+			}
+		}
 	}
 
 	function resizeMatrix() {
