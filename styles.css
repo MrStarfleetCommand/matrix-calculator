@@ -8,6 +8,12 @@
 	grid-template-rows: repeat(var(--matrix-rows), var(--cell-size));
 	margin-top: calc(var(--cell-size) / 2);
 }
+form {
+	float: left;
+}
+table {
+	float: right;
+}
 td {
 	height: 2em;
 	text-align: center;
