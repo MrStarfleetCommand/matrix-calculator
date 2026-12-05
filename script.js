@@ -48,11 +48,15 @@
 	}
 
 	function updateStoredMatrix(event) {
-		const rrefCells = Array.from(document.querySelectorAll('tr')).map(r => r.children);
-		const rrefMatrix = rref(liveMatrix());
 		const m = event.target.id.split('-')[1];
 		const n = event.target.id.split('-')[3];
 		values[m][n] = Number(event.target.value);
+		updateRrefMatrix();
+	}
+
+	function updateRrefMatrix() {
+		const rrefCells = Array.from(document.querySelectorAll('tr')).map(r => r.children);
+		const rrefMatrix = rref(liveMatrix());
 
 		for (const cell of document.querySelectorAll('td')) {
 			cell.innerText = '';
@@ -104,6 +108,8 @@
 			cols = colsInput.value;
 			matrixBox.style.setProperty('--matrix-cols', cols);
 		}
+
+		updateRrefMatrix();
 	}
 
 	function makeCell(m, n) {
