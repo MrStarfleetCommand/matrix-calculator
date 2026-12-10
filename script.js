@@ -97,7 +97,7 @@ function rref(matrix) {
 
 			const denominator = matrix[i][x];
 			for (const n in matrix[i]) {
-				matrix[i][n] /= denominator;
+				matrix[i][n] = Math.round((matrix[i][n] / denominator) * 1000) / 1000;
 			}
 		}
 	}
