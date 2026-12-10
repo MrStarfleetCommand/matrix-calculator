@@ -8,7 +8,41 @@ rowsInput.addEventListener('input', resizeMatrix);
 colsInput.addEventListener('input', resizeMatrix);
 
 for (const cell of matrixBox.children) {
-	cell.addEventListener('input', updateStoredMatrix);
+	cellConfig(cell);
+}
+
+function cellConfig(cell) {
+	const m = Number(cell.id.split('-')[1]);
+	const n = Number(cell.id.split('-')[3]);
+
+	cell.addEventListener('input', event => {
+		values[m][n] = Number(event.target.value);
+		updateAnnotations();
+	});
+
+	cell.addEventListener('keydown', event => {
+		let id;
+		switch (event.code) {
+			case 'ArrowRight':
+				id = `row-${m}-col-${n + 1}`;
+				break;
+			case 'ArrowLeft':
+				id = `row-${m}-col-${n - 1}`;
+				break;
+			case 'ArrowDown':
+				id = `row-${m + 1}-col-${n}`;
+				break;
+			case 'ArrowUp':
+				id = `row-${m - 1}-col-${n}`;
+				break;
+			default:
+				return;
+		}
+		const newTarget = document.querySelector(`#${id}`);
+		if (newTarget) {
+			newTarget.focus();
+		}
+	});
 }
 
 function liveMatrix() {
@@ -103,13 +137,6 @@ function rref(matrix) {
 	}
 
 	return matrix;
-}
-
-function updateStoredMatrix(event) {
-	const m = event.target.id.split('-')[1];
-	const n = event.target.id.split('-')[3];
-	values[m][n] = Number(event.target.value);
-	updateAnnotations();
 }
 
 function updateAnnotations() {
@@ -232,7 +259,7 @@ function makeCell(m, n) {
 	cell.placeholder = 0;
 	cell.id = `row-${m}-col-${n}`;
 	cell.name = `row-${m}-col-${n}`;
-	cell.addEventListener('input', updateStoredMatrix);
+	cellConfig(cell);
 
 	if (values[m][n]) {
 		cell.value = values[m][n];
