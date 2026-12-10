@@ -62,10 +62,10 @@ function updateStoredMatrix(event) {
 }
 
 function updateRrefMatrix() {
-	const rrefCells = Array.from(document.querySelectorAll('tr')).map(r => r.children);
+	const rrefCells = Array.from(document.querySelectorAll('#rref tr')).map(r => r.children);
 	const rrefMatrix = rref(liveMatrix());
 
-	for (const cell of document.querySelectorAll('td')) {
+	for (const cell of document.querySelectorAll('#rref td')) {
 		cell.innerText = '';
 	}
 
