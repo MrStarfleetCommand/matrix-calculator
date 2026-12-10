@@ -38,6 +38,7 @@ function cellConfig(cell) {
 			default:
 				return;
 		}
+		event.preventDefault();
 		const newTarget = document.querySelector(`#${id}`);
 		if (newTarget) {
 			newTarget.focus();
