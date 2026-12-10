@@ -54,11 +54,11 @@ function augment(a, b) {
 	return matrix;
 }
 
-function identity(d) {
+function identity(height, width = height) {
 	const matrix = [];
-	for (let m = 0; m < d; m++) {
+	for (let m = 0; m < height; m++) {
 		const row = [];
-		for (let n = 0; n < d; n++) {
+		for (let n = 0; n < width; n++) {
 			row.push(m === n ? 1 : 0);
 		}
 		matrix.push(row);
@@ -115,6 +115,42 @@ function updateStoredMatrix(event) {
 function updateAnnotations() {
 	updateRrefMatrix();
 	updateInverseMatrix();
+	updateProps();
+}
+
+function updateProps() {
+	const matrix = liveMatrix();
+	document.querySelector('#linearly-independent').innerText = isLinearlyIndependent(matrix);
+	document.querySelector('#invertible').innerText = inverse(matrix)[0][0] !== 'None';
+	document.querySelector('#r-value').innerText = matrix.length;
+	document.querySelector('#basis').innerText = inverse(matrix)[0][0] !== 'None';
+}
+
+function isLinearlyIndependent(matrix) {
+	matrix = rref(augment(matrix, identity(matrix.length, matrix[0].length)));
+	const lMatrix = [];
+	const rMatrix = [];
+
+	for (const row of matrix) {
+		const lRow = [];
+		const rRow = [];
+		for (let i = 0; i < matrix[0].length / 2; i++) {
+			lRow.push(row[i]);
+			rRow.unshift(row.at(-i - 1));
+		}
+		lMatrix.push(lRow);
+		rMatrix.push(rRow);
+	}
+
+	for (let m = 0; m < lMatrix.length; m++) {
+		for (let n = 0; n < lMatrix[0].length; n++) {
+			if (m === n && lMatrix[m][n] !== 1 || m !== n && lMatrix[m][n] !== 0) {
+				return false;
+			}
+		}
+	}
+
+	return true;
 }
 
 function updateRrefMatrix() {
