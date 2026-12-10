@@ -118,16 +118,16 @@ function updateAnnotations() {
 }
 
 function updateRrefMatrix() {
-	const rrefCells = Array.from(document.querySelectorAll('#rref tr')).map(r => r.children);
-	const rrefMatrix = rref(liveMatrix());
+	const cells = Array.from(document.querySelectorAll('#rref tr')).map(r => r.children);
+	const matrix = rref(liveMatrix());
 
 	for (const cell of document.querySelectorAll('#rref td')) {
 		cell.innerText = '';
 	}
 
-	for (const m in rrefMatrix) {
-		for (const n in rrefMatrix[m]) {
-			rrefCells[m][n].innerText = rrefMatrix[m][n];
+	for (const m in matrix) {
+		for (const n in matrix[m]) {
+			cells[m][n].innerText = matrix[m][n];
 		}
 	}
 }
@@ -142,7 +142,7 @@ function updateInverseMatrix() {
 
 	for (const m in matrix) {
 		for (const n in matrix[m]) {
-			rrefCells[m][n].innerText = matrix[m][n];
+			cells[m][n].innerText = matrix[m][n];
 		}
 	}
 }
