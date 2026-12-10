@@ -12,6 +12,7 @@ form {
 	float: left;
 }
 table {
+	clear: right;
 	float: right;
 }
 td {
