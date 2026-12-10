@@ -30,15 +30,16 @@ function cellConfig(cell) {
 				id = `row-${m}-col-${n - 1}`;
 				break;
 			case 'ArrowDown':
+				event.preventDefault();
 				id = `row-${m + 1}-col-${n}`;
 				break;
 			case 'ArrowUp':
+				event.preventDefault();
 				id = `row-${m - 1}-col-${n}`;
 				break;
 			default:
 				return;
 		}
-		event.preventDefault();
 		const newTarget = document.querySelector(`#${id}`);
 		if (newTarget) {
 			newTarget.focus();
