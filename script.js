@@ -15,6 +15,57 @@ function liveMatrix() {
 	return values.slice(0, rows).map(r => r.slice(0, cols));
 }
 
+function inverse(matrix) {
+	if (matrix.length !== matrix[0].length) {
+		return [['None']];
+	}
+
+	matrix = rref(augment(matrix, identity(matrix.length)));
+	const lMatrix = [];
+	const rMatrix = [];
+
+	for (const row of matrix) {
+		const lRow = [];
+		const rRow = [];
+		for (let i = 0; i < matrix.length; i++) {
+			lRow.push(row[i]);
+			rRow.unshift(row.at(-i - 1));
+		}
+		lMatrix.push(lRow);
+		rMatrix.push(rRow);
+	}
+
+	for (let m = 0; m < matrix.length; m++) {
+		for (let n = 0; n < matrix.length; n++) {
+			if (m === n && lMatrix[m][n] !== 1 || m !== n && lMatrix[m][n] !== 0) {
+				return [['None']];
+			}
+		}
+	}
+
+	return rMatrix;
+}
+
+function augment(a, b) {
+	const matrix = [];
+	for (const m in a) {
+		matrix.push([...a[m], ...b[m]]);
+	}
+	return matrix;
+}
+
+function identity(d) {
+	const matrix = [];
+	for (let m = 0; m < d; m++) {
+		const row = [];
+		for (let n = 0; n < d; n++) {
+			row.push(m === n ? 1 : 0);
+		}
+		matrix.push(row);
+	}
+	return matrix;
+}
+
 function rref(matrix) {
 	const orderedMatrix = [];
 	matrix.sort((a, b) => a.filter(Boolean).length - b.filter(Boolean).length);
@@ -58,7 +109,12 @@ function updateStoredMatrix(event) {
 	const m = event.target.id.split('-')[1];
 	const n = event.target.id.split('-')[3];
 	values[m][n] = Number(event.target.value);
+	updateAnnotations();
+}
+
+function updateAnnotations() {
 	updateRrefMatrix();
+	updateInverseMatrix();
 }
 
 function updateRrefMatrix() {
@@ -72,6 +128,21 @@ function updateRrefMatrix() {
 	for (const m in rrefMatrix) {
 		for (const n in rrefMatrix[m]) {
 			rrefCells[m][n].innerText = rrefMatrix[m][n];
+		}
+	}
+}
+
+function updateInverseMatrix() {
+	const cells = Array.from(document.querySelectorAll('#inverse tr')).map(r => r.children);
+	const matrix = inverse(liveMatrix());
+
+	for (const cell of document.querySelectorAll('#inverse td')) {
+		cell.innerText = '';
+	}
+
+	for (const m in matrix) {
+		for (const n in matrix[m]) {
+			rrefCells[m][n].innerText = matrix[m][n];
 		}
 	}
 }
@@ -116,7 +187,7 @@ function resizeMatrix() {
 		matrixBox.style.setProperty('--matrix-cols', cols);
 	}
 
-	updateRrefMatrix();
+	updateAnnotations();
 }
 
 function makeCell(m, n) {
